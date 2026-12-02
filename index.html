@@ -14,6 +14,7 @@
   --ok:#0F7A55; --ok-bg:#E3F4EC; --miss:#B4430E; --miss-bg:#FCEBE1;
   --s-ondoku:#0F766E; --s-shadow:#6246EA;
   --focus:#2F5BEA;
+  --accent:#0F766E; --accent-bg:#DDF2EF; --on-accent:#FFFFFF;
   color-scheme: light;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
@@ -25,6 +26,7 @@
     --rec:#F0564B; --rec-ink:#FFFFFF;
     --ok:#4FD1A0; --ok-bg:#163A2E; --miss:#FF9A66; --miss-bg:#43261A;
     --s-ondoku:#3CC8BC; --s-shadow:#A594FF; --focus:#8AA6FF;
+    --accent:#3CC8BC; --accent-bg:#173A37; --on-accent:#0B1F1D;
     color-scheme: dark;
   }
 }
@@ -33,6 +35,7 @@
   --rec:#F0564B; --rec-ink:#FFFFFF;
   --ok:#4FD1A0; --ok-bg:#163A2E; --miss:#FF9A66; --miss-bg:#43261A;
   --s-ondoku:#3CC8BC; --s-shadow:#A594FF; --focus:#8AA6FF;
+  --accent:#3CC8BC; --accent-bg:#173A37; --on-accent:#0B1F1D;
   color-scheme: dark;
 }
 *,*::before,*::after{box-sizing:inherit}
@@ -41,12 +44,48 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic
 button,select,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .wrap{max-width:760px;margin:0 auto;padding:0 20px}
-header{border-bottom:1px solid var(--line);background:var(--surface)}
-header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-top:14px;padding-bottom:0}
-h1{font-size:1.05rem;font-weight:700;margin:0;padding-bottom:10px}
-nav{display:flex;gap:4px}
-nav button{background:none;border:0;border-bottom:3px solid transparent;padding:6px 12px 10px;cursor:pointer;color:var(--muted);font-weight:500}
-nav button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+header{border-bottom:1px solid var(--line);background:var(--surface);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;padding-top:12px;padding-bottom:12px}
+h1{font-size:1.05rem;font-weight:700;margin:0}
+.who-chip{font-size:.8rem;color:var(--accent);background:var(--accent-bg);border-radius:999px;padding:2px 12px;max-width:50%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who-chip:empty{display:none}
+body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--surface);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+.tabbar button{flex:1;max-width:170px;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0;color:var(--muted);font-size:.75rem;font-weight:500;cursor:pointer}
+.tabbar svg{width:26px;height:26px;padding:3px 14px;box-sizing:content-box;border-radius:999px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabbar button[aria-selected="true"]{color:var(--accent)}
+.tabbar button[aria-selected="true"] svg{background:var(--accent-bg)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0}
+.card h3{font-size:1rem;margin:0 0 6px}
+.card input[type=number],.card input#who{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:inherit;font:inherit}
+.card input#who{width:100%}
+.card input[type=number]{width:6em;text-align:right}
+.lbl{display:block;font-weight:700;font-size:.92rem;margin:10px 0 4px}
+.card .lbl:first-of-type{margin-top:0}
+.hello{margin:4px 0 6px}
+.hello p{margin:0;color:var(--muted);font-size:.9rem}
+.hello h2{font-size:1.45rem;margin:2px 0 0}
+.notice{border-color:var(--accent);background:var(--accent-bg)}
+.notice p{margin:0 0 10px}
+.goal-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.bar{height:12px;background:var(--bg);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:999px}
+.goal-num{font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums}
+.goal-done{display:inline-block;margin-left:8px;font-size:.8rem;font-weight:700;color:var(--ok);background:var(--ok-bg);border-radius:999px;padding:0 10px}
+.btn.big{display:block;width:100%;padding:14px;font-size:1.05rem;border-radius:14px;text-align:center}
+.grow{list-style:none;margin:6px 0 0;padding:0}
+.grow li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px dashed var(--line);font-size:.92rem}
+.grow li:first-child{border-top:0}
+.grow .up{color:var(--ok);font-weight:700;white-space:nowrap}
+.scard{display:grid;grid-template-columns:34px 1fr 14px;gap:12px;align-items:center;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0;cursor:pointer;color:inherit}
+.scard:hover{border-color:var(--accent)}
+.snum{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--accent-bg);color:var(--accent);font-weight:700}
+.sbody{min-width:0}
+.stext{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-family:"Source Serif 4",Georgia,serif;font-size:1.02rem;line-height:1.45}
+.smeta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:.8rem;color:var(--muted);margin-top:4px}
+.lv{border:1px solid var(--line);border-radius:999px;padding:0 8px}
+.chev{color:var(--muted);font-size:1.2rem}
+.cmp-goal{margin:8px 0 0;font-size:.92rem;font-weight:700;color:var(--ok)}
 main{padding:24px 0 48px}
 section[hidden]{display:none}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -87,6 +126,8 @@ label.check{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
 .timing .stat .v{font-size:1.5rem}
 .timing .note{flex-basis:100%;color:var(--muted);font-size:.82rem}
 .sim{grid-column:1/-1;margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}
+.sim-why{grid-column:1/-1;margin:14px 0 0;padding:10px 12px;border-radius:8px;background:var(--miss-bg);color:var(--miss);font-size:.9rem}
+.sim-why[hidden]{display:none}
 .sim-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
 .sim-num{font-size:2.8rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
 .sim-num small{font-size:1rem;font-weight:500;color:var(--muted);margin-left:4px}
@@ -104,7 +145,7 @@ label.btn{display:inline-block}
 .diag{white-space:pre-wrap;font:inherit;font-size:.85rem;line-height:1.7;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0 0}
 .credit{font-size:.85rem;color:var(--muted);margin:10px 0 0}
 .credit a{color:inherit}
-.btn.primary{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
 .trim{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .trim[hidden]{display:none}
 .trim-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;font-size:.9rem;color:var(--muted)}
@@ -147,29 +188,110 @@ dialog form{display:grid;gap:12px}
 #pw-input,.paste input[type=password]{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:inherit}
 footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding:16px 0 28px}
 .sp{height:28px}
+.compare{grid-column:1/-1;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:16px}
+.compare[hidden]{display:none}
+.cmp-head{font-size:.85rem;color:var(--muted)}
+.cmp-msg{font-weight:700;margin:2px 0 10px}
+.cmp-rows{display:grid;grid-template-columns:auto auto auto;justify-content:start;gap:4px 16px;font-variant-numeric:tabular-nums;font-size:.95rem}
+.cmp-rows .k{color:var(--muted)}
+.cmp-rows .up{color:var(--ok);font-weight:700}
+.cmp-rows .same,.cmp-rows .down{color:var(--muted)}
+.cmp-new{margin:10px 0 0;font-size:.92rem}
+@media (max-width:560px){.cmp-rows{grid-template-columns:1fr auto}.cmp-rows .k{grid-column:1/-1;margin-top:6px;font-size:.85rem}}
+.cmp-new b{font-family:"Source Serif 4",Georgia,serif;color:var(--ok);font-weight:600}
+.best{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ok);background:var(--ok-bg);border-radius:999px;padding:0 10px;margin-left:6px}
+.who-note{font-size:.9rem;color:var(--muted);margin:4px 0 0}
+.guide{margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
+.guide[hidden]{display:none}
+.tip{border:1px solid var(--line);border-radius:10px;background:var(--surface);margin-top:10px}
+.tip summary{cursor:pointer;padding:10px 14px;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;list-style:none}
+.tip summary::-webkit-details-marker{display:none}
+.tip summary::before{content:"▸";color:var(--muted);width:.8em}
+.tip[open] summary::before{content:"▾"}
+.tip-name{font-family:"Source Serif 4",Georgia,serif;font-size:1.25rem;font-weight:600}
+.tip-ex{color:var(--muted);font-size:.9rem}
+.tip-ex b{font-family:"Source Serif 4",Georgia,serif;color:var(--ink);font-weight:500}
+.tip-flag{font-size:.85rem;color:var(--miss);background:var(--miss-bg);border-radius:999px;padding:0 10px}
+.tip-body{display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:12px 20px;padding:2px 14px 16px}
+.tip-body.nofig{grid-template-columns:1fr}
+.figs{display:grid;grid-template-columns:1fr 1.15fr;gap:8px;align-items:end}
+.fig-lbl{display:block;font-size:.75rem;color:var(--muted);margin-bottom:2px}
+.tip-fig{margin:0}
+.tip-fig svg{width:100%;height:auto;display:block;border-radius:10px}
+.tip-fig figcaption{font-size:.82rem;color:var(--muted);margin-top:6px;line-height:1.5}
+.tip ol{margin:0;padding-left:1.4em}
+.tip li{margin:3px 0}
+.tip-mis{font-size:.9rem;margin:10px 0 0;color:var(--muted)}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  h1{font-size:1rem}
+  .btn,.seg button,select{min-height:44px}
+  .row > select,#sentence-select{width:100%}
+  .sentence-box{padding-top:20px}
+  .recorder{gap:14px;margin-top:22px}
+  .result{grid-template-columns:1fr}
+  .score{font-size:2.8rem}
+  .stats,.timing{gap:6px 22px}
+  .stat .v{font-size:1.35rem}
+  .tip-body{grid-template-columns:1fr}
+  th,td{padding:8px}
+}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <h1>音読・シャドーイング練習</h1>
-    <nav role="tablist">
-      <button role="tab" data-view="practice" aria-selected="true">練習</button>
-      <button role="tab" data-view="history" aria-selected="false">記録</button>
-      <button role="tab" data-view="all" aria-selected="false" hidden id="tab-all">全員の結果</button>
-      <button role="tab" data-view="manage" aria-selected="false" hidden id="tab-manage">英文の管理</button>
-    </nav>
+    <h1 id="view-title">ホーム</h1>
+    <span class="who-chip" id="who-chip"></span>
   </div>
 </header>
 
 <main class="wrap">
-  <!-- 練習 -->
-  <section id="view-practice">
-    <div class="admin-bar" id="admin-bar" hidden>作成者モードで開いています。英文とネイティブ音声を準備したら、「英文の管理」タブから教材ファイル（material.json）を書き出してください。</div>
-    <div class="whoami">
-      <label class="check" for="who">名前・学籍番号</label>
+  <!-- ホーム -->
+  <section id="view-home">
+    <div id="home-body"></div>
+  </section>
+
+  <!-- マイページ -->
+  <section id="view-mypage" hidden>
+    <div class="card">
+      <label class="lbl" for="who">名前・学籍番号</label>
       <input id="who" autocomplete="name" placeholder="例：2024A001 山田">
+      <p class="hint">記録は名前ごとに保存されます。毎回同じ書き方で入力してください。</p>
     </div>
+    <div class="card">
+      <h3>自分の目標</h3>
+      <p class="hint" style="margin-top:0">目標は自分で決めて、いつでも変えられます。空欄なら目標なしになります。ホームと結果画面に、達成できたかが表示されます。</p>
+      <label class="lbl" for="goal-week">1週間に練習する回数</label>
+      <input type="number" id="goal-week" min="1" max="300" inputmode="numeric"> 回
+      <label class="lbl" for="goal-rate">1回の練習で、英文の単語が伝わる割合</label>
+      <input type="number" id="goal-rate" min="10" max="100" step="5" inputmode="numeric"> ％
+      <div class="status" id="goal-msg" role="status"></div>
+    </div>
+    <div class="card">
+      <h3>記録の提出</h3>
+      <p class="hint" style="margin-top:0">記録はこのブラウザに自動で保存されます。提出するときは、下のボタンでCSVファイルを保存して提出してください。</p>
+      <button class="btn primary" id="csv-mine" style="margin-top:10px">記録をCSVで保存（提出用）</button>
+    </div>
+    <div class="card">
+      <h3>うまく動かないとき</h3>
+      <p class="hint" style="margin-top:0">パソコンかAndroidならChrome、iPhoneならSafariで開いてください。</p>
+      <button class="btn" id="mic-check" style="margin-top:10px">マイクの状態を確認</button>
+      <pre class="diag" id="diag" hidden></pre>
+    </div>
+    <div class="card">
+      <h3>作成者用</h3>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" data-view="all" hidden id="tab-all">全員の結果</button>
+        <button class="btn" data-view="manage" hidden id="tab-manage">英文の管理</button>
+        <button class="btn" id="admin-toggle">作成者モードに切り替える</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 練習 -->
+  <section id="view-practice" hidden>
+    <div class="admin-bar" id="admin-bar" hidden>作成者モードで開いています。英文とネイティブ音声を準備したら、マイページの「英文の管理」から教材ファイル（material.json）を書き出してください。</div>
     <div class="row">
       <div class="seg" role="group" aria-label="練習モード">
         <button data-mode="ondoku" aria-pressed="true">音読</button>
@@ -233,10 +355,9 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
       </div>
     </div>
     <div class="live" id="live" lang="en" aria-live="polite"></div>
-    <button class="linklike" id="mic-check">マイクの状態を確認</button>
-    <pre class="diag" id="diag" hidden></pre>
 
     <div class="result" id="result" hidden>
+      <div class="compare" id="compare" hidden aria-live="polite"></div>
       <div class="score" id="score-num">0<small>点</small></div>
       <div>
         <div><strong id="score-words"></strong></div>
@@ -250,6 +371,7 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
           <div class="stat"><div class="v" id="sim-speed">-</div><div class="k">速さ</div></div>
         </div>
       </div>
+      <p class="sim-why" id="sim-why" hidden></p>
       <div class="timing">
         <div class="stat"><div class="v" id="t-end">-</div><div class="k">クリックから言い終わるまで</div></div>
         <div class="stat"><div class="v" id="t-start">-</div><div class="k">話し始めるまで</div></div>
@@ -258,15 +380,16 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
       </div>
       <div class="heard">認識された音声：<b id="heard" lang="en"></b></div>
     </div>
+    <div class="guide" id="guide" hidden></div>
   </section>
 
   <!-- 記録 -->
   <section id="view-history" hidden>
-    <h2>あなたの発音スコア</h2>
+    <h2>練習の記録</h2>
+    <p class="who-note" id="who-note"></p>
     <div class="row" style="margin-top:10px">
       <select id="hist-filter" aria-label="英文で絞り込む"></select>
       <select id="hist-metric" aria-label="グラフの指標"><option value="sim">ネイティブ類似度</option><option value="score">単語認識スコア</option></select>
-      <button class="btn primary" id="csv-mine">記録をCSVで保存（提出用）</button>
     </div>
     <div id="hist-body"></div>
   </section>
@@ -343,10 +466,12 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
   </form>
 </dialog>
 
-<footer>
-  <div class="wrap"><button class="linklike" id="admin-toggle">作成者モードに切り替える</button></div>
-  <div class="wrap" id="save-note">記録はこのブラウザに自動で保存されます。提出するときは「記録」タブの「記録をCSVで保存（提出用）」を押して、できたファイルを提出してください。</div>
-</footer>
+<nav class="tabbar" role="tablist" aria-label="画面の切り替え">
+  <button role="tab" data-view="home" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h5v-6h4v6h5V9"/></svg><span>ホーム</span></button>
+  <button role="tab" data-view="practice" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg><span>練習</span></button>
+  <button role="tab" data-view="history" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-7"/></svg><span>記録</span></button>
+  <button role="tab" data-view="mypage" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>マイページ</span></button>
+</nav>
 
 <script>
 (() => {
@@ -364,7 +489,10 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
   ];
   const MODE_LABEL = { ondoku: "音読", shadow: "シャドーイング" };
   const LOCAL_KEY = "speakpractice-records-v1";
-  const MAX_RECORDS = 600;
+  const MAX_RECORDS = 3000;
+  const WHO_KEY = "speakpractice-who";
+  const curWho = () => ($("who").value || "").trim();
+  const mine = () => state.records.filter(r => (r.who || "") === curWho());
 
   const $ = (id) => document.getElementById(id);
   const state = { mode: "ondoku", sid: "s1", records: [], db: null, uid: null, user: null, downloads: null, isOwner: false, allDocs: [], allSelected: null, remoteOK: false, native: {}, nativeAudio: {}, audioB64: {}, metric: "sim" };
@@ -408,6 +536,7 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
       if (idx < tokens.length - 1) box.appendChild(document.createTextNode(" "));
     });
     box.classList.toggle("hidden-text", state.mode === "shadow" && $("hide-text").checked && !matched);
+    renderGuide(matched);
     const cr = $("credit"); cr.textContent = "";
     if (s.source) {
       cr.append("出典：");
@@ -706,6 +835,8 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
       // マイク許可のダイアログで待たされた場合は、準備ができた時点を起点にする
       if (performance.now() - t0 > 1000) meter.t0 = performance.now();
       const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      // iPhone などでは、マイクの許可を待つ間に音声処理が止まった状態で始まることがあるので、明示的に動かす
+      if (ctx.state === "suspended") { try { await ctx.resume(); } catch (e) {} }
       const an = ctx.createAnalyser(); an.fftSize = 1024;
       const src = ctx.createMediaStreamSource(stream); src.connect(an);
       // 類似度の分析用に音声そのものも保存
@@ -764,7 +895,7 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
   }
   const ERR = {
     "not-allowed": "マイクが許可されていません。ブラウザのアドレスバーからマイクを許可してください。",
-    "service-not-allowed": "このブラウザでは音声認識が使えません。PCのChromeで開いてください。",
+    "service-not-allowed": "このブラウザでは音声認識が使えません。パソコンかAndroidならChrome、iPhoneならSafariで開いてください。",
     "audio-capture": "マイクが見つかりません。接続を確認してください。",
     "network": "音声認識サービスに接続できません。インターネット接続を確認してください。",
     "no-speech": "音声が聞き取れませんでした。マイクに近づいてもう一度どうぞ。"
@@ -802,6 +933,7 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
   }
   async function startRecording() {
     if (starting || !ended) return;
+    if (!curWho()) { setStatus("最初に、マイページで「名前・学籍番号」を入力してください。記録は名前ごとに保存されます。", true); return; }
     starting = true;
     const t0 = performance.now();
     srT.start = null; srT.end = null; srT.lastResult = null; meter.t0 = t0;
@@ -860,10 +992,11 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
     }
     const s = current();
     const target = toWords(s.text);
-    let score = null, hit = null;
+    let score = null, hit = null, okStr = null;
     $("score-num").innerHTML = "";
     if (heardText) {
       const matched = alignWords(target, toWords(heardText));
+      okStr = matched.map(b => b ? "1" : "0").join("");
       hit = matched.filter(Boolean).length;
       score = Math.round(hit / target.length * 100);
       renderSentence(matched);
@@ -883,15 +1016,20 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
     $("t-dur").textContent = sec(tm && tm.dur);
     $("t-note").textContent = !tm ? "時間を計測できませんでした。" : tm.src === "mic" ? "マイクの音量から、声が出始めた時点と出し終えた時点を検出しています。" : "マイクの音量が取得できなかったため、音声認識のタイミングから算出した目安です。";
     $("result").hidden = false;
-    const rec0 = { t: Date.now(), mode: state.mode, sid: s.id, text: s.text, score, hit, total: target.length, heard: heardText.slice(0, 300),
+    $("compare").hidden = true;
+    const rec0 = { t: Date.now(), who: curWho(), mode: state.mode, sid: s.id, text: s.text, score, hit, total: target.length, ok: okStr, heard: heardText.slice(0, 300),
       endSec: tm ? tm.end : null, startSec: tm ? tm.start : null, durSec: tm ? tm.dur : null, timing: tm ? tm.src : null };
     const nref = state.native[s.id];
     $("sim").hidden = true;
+    const recSec = Math.round(samples.length / msr * 10) / 10;
+    const why = (t) => { const el = $("sim-why"); el.textContent = "類似度が出なかった理由：" + t + `（録音できた音声 ${recSec}秒）`; el.hidden = false; };
+    $("sim-why").hidden = true;
     if (nref && samples.length > msr * 0.4) {
       setStatus("ネイティブ音声と比較しています…");
       setTimeout(() => {
         let sim = null;
         try { sim = similarityScore(nref, samples, msr); } catch (e) {}
+        if (!sim) why("声が短い、または小さいため、お手本と比べられませんでした。マイクに近づいて、英文を最後まで読んでください。");
         if (sim) {
           showSim(sim);
           Object.assign(rec0, { sim: sim.total, simPron: sim.pron, simInto: sim.into, simSpeed: sim.speed });
@@ -901,6 +1039,7 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
       }, 30);
     } else {
       setStatus(nref ? "マイクの音声を取得できなかったため、類似度は判定できませんでした。記録はしました。" : "記録しました。この英文はネイティブ音声が未登録のため、類似度は判定していません。", !!nref);
+      why(nref ? "録音した声をアプリが受け取れませんでした。スマートフォンでは、音声認識とマイクの録音が同時に使えないことがあります。" : "この英文には、お手本（ネイティブ）の音声が登録されていません。" + (state.isOwner ? "作成者モードでは編集中の教材が使われるので、この英文に音声を登録してください。" : ""));
       saveRecord(rec0);
     }
   }
@@ -910,22 +1049,278 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
   function saveLocal() { try { localStorage.setItem(LOCAL_KEY, JSON.stringify(state.records)); } catch (e) {} }
   function pushRemote() {}
   function saveRecord(r) {
+    const prior = mine().filter(x => x.sid === r.sid && x.mode === r.mode);
     state.records.push(r);
+    showCompare(r, prior);
     if (state.records.length > MAX_RECORDS) state.records = state.records.slice(-MAX_RECORDS);
     saveLocal(); pushRemote(); renderHistory();
   }
   function mergeRecords(a, b) {
     const map = new Map();
-    [...a, ...b].forEach(r => { if (r && typeof r.t === "number") map.set(r.t + ":" + r.sid, r); });
+    [...a, ...b].forEach(r => { if (r && typeof r.t === "number") map.set(r.t + ":" + r.sid + ":" + (r.who || ""), r); });
     return [...map.values()].sort((x, y) => x.t - y.t).slice(-MAX_RECORDS);
+  }
+
+  /* ---------- 前回との比較（同じ人・同じ英文・同じモード） ---------- */
+  const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const SIM_STEP = 3; // 類似度はこの差未満を「同じくらい」とみなす（録音条件による揺れを考慮）
+  function showCompare(r, prior) {
+    const box = $("compare"), ML = MODE_LABEL[r.mode];
+    const head = `<div class="cmp-head">この英文の${ML}：${prior.length + 1}回目</div>`;
+    if (!prior.length) {
+      box.innerHTML = head + `<p class="cmp-msg">これがこの英文の最初の記録です。</p><p class="hint" style="margin:0">もう一度練習すると、今回の結果と比べて、どこが伸びたかをここに表示します。</p>` + goalNotes(r);
+      box.hidden = false;
+      if (window.innerWidth < 700) setTimeout(() => { try { box.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {} }, 50);
+      return;
+    }
+    const prev = prior[prior.length - 1];
+    const num = (v) => typeof v === "number";
+    const words = toWords(r.text);
+    const sameLen = num(prev.total) && prev.total === r.total;
+    const dHit = num(r.hit) && num(prev.hit) && sameLen ? r.hit - prev.hit : null;
+    const dSim = num(r.sim) && num(prev.sim) ? r.sim - prev.sim : null;
+    const bestHit = Math.max(-1, ...prior.filter(x => num(x.hit) && x.total === r.total).map(x => x.hit));
+    const bestSim = Math.max(-1, ...prior.filter(x => num(x.sim)).map(x => x.sim));
+    const newBestHit = num(r.hit) && bestHit >= 0 && r.hit > bestHit;
+    const newBestSim = num(r.sim) && bestSim >= 0 && r.sim > bestSim;
+    const up = (dHit !== null && dHit > 0) || (dSim !== null && dSim >= SIM_STEP);
+    const down = !up && ((dHit !== null && dHit < 0) || (dSim !== null && dSim <= -SIM_STEP));
+    let newWords = [];
+    if (prev.ok && r.ok && prev.ok.length === r.ok.length && r.ok.length === words.length)
+      newWords = [...new Set(words.filter((w, i) => r.ok[i] === "1" && prev.ok[i] === "0"))];
+    let msg;
+    if (newBestHit && newBestSim) msg = "伝わった単語数とお手本との近さの両方で、この英文の自己ベストを更新しました。";
+    else if (newBestHit) msg = "伝わった単語数が、この英文の自己ベストを更新しました。";
+    else if (newBestSim) msg = "お手本との近さが、この英文の自己ベストを更新しました。";
+    else if (up) msg = "前回より伸びています。";
+    else if (!down) msg = "前回と同じくらいの水準を保てています。安定して言えるようになってきています。";
+    else msg = "今回は前回より少し低めでした。点数は、声の大きさや周りの音でも上下します。";
+    const diffCell = (d, unit) => d === null ? `<span class="same"></span>` : d > 0 ? `<span class="up">+${d}${unit}</span>` : d < 0 ? `<span class="down">${d}${unit}</span>` : `<span class="same">±0</span>`;
+    let rows = "";
+    if (num(r.hit) && num(prev.hit) && sameLen)
+      rows += `<span class="k">伝わった単語</span><span>前回 ${prev.hit}/${prev.total}語 → 今回 <b>${r.hit}/${r.total}語</b>${newBestHit ? '<span class="best">自己ベスト</span>' : ""}</span>${diffCell(dHit, "語")}`;
+    if (num(r.sim) && num(prev.sim))
+      rows += `<span class="k">お手本との近さ</span><span>前回 ${prev.sim}点 → 今回 <b>${r.sim}点</b>${newBestSim ? '<span class="best">自己ベスト</span>' : ""}</span>${diffCell(dSim, "点")}`;
+    if (num(r.endSec) && num(prev.endSec))
+      rows += `<span class="k">言い終わるまで</span><span>前回 ${sec(prev.endSec)} → 今回 <b>${sec(r.endSec)}</b></span><span class="same"></span>`;
+    let extra = "";
+    if (newWords.length) extra = `<p class="cmp-new">今回新しく伝わった単語：${newWords.slice(0, 8).map(w => `<b lang="en">${esc(w)}</b>`).join("、")}</p>`;
+    else if (down && num(r.hit) && r.hit > 0) extra = `<p class="cmp-new">今回も ${r.total}語中 ${r.hit}語は伝わっています。うまく言えた単語を意識して、もう一度やってみましょう。</p>`;
+    box.innerHTML = head + `<p class="cmp-msg">${msg}</p>` + (rows ? `<div class="cmp-rows">${rows}</div>` : "") + extra + goalNotes(r);
+    box.hidden = false;
+    if (window.innerWidth < 700) setTimeout(() => { try { box.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {} }, 50);
+  }
+
+  /* ---------- 目標 ---------- */
+  const goalKey = () => "speakpractice-goal:" + curWho();
+  function getGoal() {
+    try { const g = JSON.parse(localStorage.getItem(goalKey()) || "{}"); return { week: g.week || null, rate: g.rate || null }; } catch (e) { return { week: null, rate: null }; }
+  }
+  function setGoal(g) { try { localStorage.setItem(goalKey(), JSON.stringify(g)); } catch (e) {} }
+  function loadGoalInputs() { const g = getGoal(); $("goal-week").value = g.week || ""; $("goal-rate").value = g.rate || ""; }
+  function weekStart() { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.getTime(); }
+  const thisWeek = () => { const t0 = weekStart(); return mine().filter(r => r.t >= t0); };
+  function goalNotes(r) {
+    const g = getGoal(), out = [];
+    if (g.rate && typeof r.score === "number" && r.score >= g.rate) out.push(`目標の「単語が${g.rate}％伝わる」を達成しました。`);
+    if (g.week && thisWeek().length === g.week) out.push(`今週の目標（${g.week}回）を達成しました。`);
+    return out.map(t => `<p class="cmp-goal">${t}</p>`).join("");
+  }
+
+  /* ---------- ホーム ---------- */
+  function renderHome() {
+    const who = curWho(), my = mine(), g = getGoal(), wk = thisWeek();
+    let h = `<div class="hello"><p>音読・シャドーイング練習</p><h2>${who ? esc(who) + "さん、こんにちは" : "ようこそ"}</h2></div>`;
+    if (!who) h += `<div class="card notice"><p>最初に、マイページで名前・学籍番号を入力してください。記録は名前ごとに保存されます。</p><button class="btn primary" data-go="mypage">マイページを開く</button></div>`;
+    // 今週の練習と目標
+    h += `<div class="card"><div class="goal-head"><h3>今週の練習</h3><button class="linklike" data-go="mypage">${g.week || g.rate ? "目標を変える" : "目標を立てる"}</button></div>`;
+    if (g.week) {
+      const pct = Math.min(100, Math.round(wk.length / g.week * 100));
+      h += `<div class="bar" role="img" aria-label="今週の目標の${pct}％"><i style="width:${pct}%"></i></div><span class="goal-num">${wk.length}</span> / ${g.week}回${wk.length >= g.week ? '<span class="goal-done">目標達成</span>' : ""}`;
+    } else h += `<p style="margin:6px 0 0"><span class="goal-num">${wk.length}</span> 回</p><p class="hint" style="margin-top:2px">マイページで1週間の目標回数を立てると、ここに達成度が表示されます。</p>`;
+    if (g.rate) {
+      const hit = wk.filter(r => typeof r.score === "number" && r.score >= g.rate).length;
+      h += `<p class="hint">単語が${g.rate}％伝わる目標：今週 ${hit}回 達成</p>`;
+    }
+    h += `</div>`;
+    // 続きから
+    const last = my[my.length - 1];
+    const lastS = last && state.sentences.find(x => x.id === last.sid);
+    const startS = lastS || state.sentences[0];
+    if (startS) h += `<button class="btn primary big" data-sid="${esc(startS.id)}">${lastS ? `続きから練習する（英文${state.sentences.indexOf(lastS) + 1}）` : "練習を始める"}</button>`;
+    // 最近の伸び（同じ英文・同じモードで、最初と最新を比べる）
+    const groups = new Map();
+    my.forEach(r => { if (typeof r.hit !== "number") return; const k = r.sid + "|" + r.mode; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); });
+    const grow = [...groups.values()].filter(a => a.length >= 2 && a[a.length - 1].hit > a[0].hit && a[0].total === a[a.length - 1].total)
+      .sort((a, b) => b[b.length - 1].t - a[a.length - 1].t).slice(0, 3);
+    if (grow.length) {
+      h += `<div class="card"><h3>これまでの伸び</h3><ul class="grow">` + grow.map(a => {
+        const f = a[0], l = a[a.length - 1], s = state.sentences.find(x => x.id === l.sid);
+        const n = s ? state.sentences.indexOf(s) + 1 : "-";
+        return `<li><span>英文${n}（${MODE_LABEL[l.mode]}）：${f.hit}/${f.total}語 → ${l.hit}/${l.total}語</span><span class="up">+${l.hit - f.hit}語</span></li>`;
+      }).join("") + `</ul></div>`;
+    }
+    // 英文の一覧
+    h += `<h3 style="margin:22px 0 4px">英文を選ぶ</h3>`;
+    h += state.sentences.map((s, i) => {
+      const rs = my.filter(r => r.sid === s.id);
+      const best = rs.filter(r => typeof r.hit === "number").reduce((b, r) => !b || r.hit > b.hit ? r : b, null);
+      const meta = rs.length ? `練習 ${rs.length}回${best ? `・ベスト ${best.hit}/${best.total}語` : ""}` : "まだ練習していません";
+      return `<button class="scard" data-sid="${esc(s.id)}"><span class="snum">${i + 1}</span><span class="sbody"><span class="stext" lang="en">${esc(s.text)}</span><span class="smeta"><span class="lv">${esc(s.level || "")}</span><span>${meta}</span></span></span><span class="chev" aria-hidden="true">›</span></button>`;
+    }).join("");
+    $("home-body").innerHTML = h;
+  }
+
+  /* ---------- 発音のポイント（文章と口の図） ---------- */
+  const SILENT_L = new Set(["walk", "walks", "walked", "walking", "talk", "talks", "talked", "talking", "chalk", "could", "would", "should", "couldn't", "wouldn't", "shouldn't", "half", "calm", "palm", "folk", "folks", "salmon"]);
+  const H_WH = new Set(["who", "whom", "whose", "whole", "wholly"]);
+  function hasR(w) {
+    for (let i = 0; i < w.length - 1; i++) {
+      if (w[i] !== "r" || !"aeiouy".includes(w[i + 1])) continue;
+      if (w[i + 1] === "e" && i + 2 === w.length) continue; // are, there などの語末の re は除く
+      return true;
+    }
+    return false;
+  }
+  const SOUNDS = [
+    { key: "th", name: "th", sub: "think・this の th",
+      test: w => /th/.test(w) && !/^(thomas|thai|thames)/.test(w),
+      steps: ["舌先を、上の前歯の先に軽く当てる（上下の歯で舌先を軽くはさむ感じ）。", "舌と歯のすき間から息を出す。think・three は息だけ、this・the・with は声も出す。", "舌を噛んで止めずに、すぐ次の音へ移る。"],
+      miss: "「サ」「ザ」で言うと、think が sink、this が zis に聞こえやすくなります。",
+      cap: "青い丸：舌先を上の前歯の先に軽く当てる（正面から見ると、舌先が歯の間から少し見える）。矢印：息の流れ。" },
+    { key: "r", name: "r", sub: "right・very の r",
+      test: hasR,
+      steps: ["唇を少し丸めて、前に突き出す。", "舌先を少し奥に引き、口の中のどこにも触れさせない。", "そのまま声を出し、次の母音へなめらかに移る。"],
+      miss: "日本語の「ラ」のように舌先で上あごをはじくと、l との区別がつかなくなります（right と light）。",
+      cap: "正面の点線：唇を少し丸めて前に出す。横の点線：舌先はどこにも触れない。" },
+    { key: "l", name: "l", sub: "light・little の l",
+      test: w => w.includes("l") && !SILENT_L.has(w),
+      steps: ["舌先を、上の前歯のすぐ裏の歯ぐきにしっかり押し当てる。", "舌先を当てたまま声を出す（息は舌の両わきから出る）。", "舌先を離して、次の母音へ移る。語末の l（will・school）は、舌先を当てるだけで「ル」と言わない。"],
+      miss: "舌先ではじく「ラ」になると、r と混ざって聞こえます（light と right）。",
+      cap: "青い丸：舌先を上の前歯の裏の歯ぐきに当てる。息は舌の両わきから出る。" },
+    { key: "fv", name: "f・v", sub: "five・very の f と v",
+      test: w => /[fv]|ph/.test(w) || /^(enough|laugh|laughs|laughed|tough|rough|cough)$/.test(w),
+      steps: ["上の前歯を、下唇の内側に軽くのせる。", "歯と唇のすき間から息を出す。f は息だけ、v（very・of）は声も出す。", "唇を噛みすぎず、軽く触れる程度にする。"],
+      miss: "日本語の「フ」（両方の唇で出す音）や「ブ」になると、very が berry に聞こえやすくなります。",
+      cap: "青い丸：上の前歯を下唇に軽くのせる。矢印：息の流れ。" },
+    { key: "w", name: "w", sub: "would・woman の w",
+      test: w => (/^w/.test(w) && !/^wr/.test(w) && !H_WH.has(w)) || /qu/.test(w) || /^(one|once|ones|someone|anyone|everyone)$/.test(w),
+      steps: ["唇を強くすぼめて、前に突き出す（ろうそくを吹き消すときの形）。", "唇を一気に開きながら、次の母音へ移る。"],
+      miss: "日本語の「ウ」くらいの丸め方では弱く、would が ood、woman が uman に聞こえやすくなります。",
+      cap: "青い線・丸：唇を強くすぼめて前に突き出す。舌の奥は少し持ち上がる。" }
+  ];
+  /* 口の図：正面（鏡で見た形）と横から見た図（いまは表示しない。表示するときは SHOW_FIG を true に） */
+  const SHOW_FIG = false;
+  const ILLU = (() => {
+    const C = { skin: "#F7DECF", skinLine: "#B98A76", lip: "#D97A70", lipLine: "#B45C55", dark: "#4B1D27", tooth: "#FFFFFF", toothLine: "#A9B0BC", tongue: "#EE9A96", tongueLine: "#C25E66", cav: "#FFF3EF", blue: "#2F6FD6" };
+    const FRONT = {
+      th: { open: "M 44 60 C 54 45, 106 45, 116 60 C 106 76, 54 76, 44 60 Z", up: [48, 57], low: [66, 78], tongue: "M 58 68 C 60 60, 70 58, 80 58 C 90 58, 100 60, 102 68 C 98 72, 62 72, 58 68 Z", tongueOver: true, hi: [80, 64, 14] },
+      r:  { open: "M 57 60 C 63 49, 97 49, 103 60 C 97 71, 63 71, 57 60 Z", up: [49, 55], low: null, lips: "round", hi: null },
+      l:  { open: "M 44 60 C 54 44, 106 44, 116 60 C 106 78, 54 78, 44 60 Z", up: [46, 55], low: [70, 80], tongue: "M 60 80 C 60 66, 68 56, 80 56 C 92 56, 100 66, 100 80 Z", hi: [80, 58, 9] },
+      fv: { open: "M 46 57 C 56 47, 104 47, 114 57 C 104 61, 56 61, 46 57 Z", up: [47, 63], low: null, lips: "fv", hi: [80, 61, 12] },
+      w:  { open: "M 71 60 C 72 52, 88 52, 89 60 C 88 68, 72 68, 71 60 Z", up: null, low: null, lips: "pout", hi: null }
+    };
+    const LIPS = {
+      plain: "M 30 60 C 44 34, 70 38, 80 44 C 90 38, 116 34, 130 60 C 116 88, 44 88, 30 60 Z",
+      round: "M 42 60 C 52 38, 70 40, 80 45 C 90 40, 108 38, 118 60 C 108 84, 52 84, 42 60 Z",
+      fv: "M 30 57 C 44 31, 70 35, 80 41 C 90 35, 116 31, 130 57 C 118 86, 42 86, 30 57 Z",
+      pout: "M 54 60 C 58 40, 72 42, 80 45 C 88 42, 102 40, 106 60 C 102 80, 58 80, 54 60 Z"
+    };
+    function teeth(y0, y1, top) {
+      let g = `<rect x="40" y="${y0}" width="80" height="${y1 - y0}" fill="${C.tooth}"/>`;
+      for (let x = 52; x <= 108; x += 8) g += `<line x1="${x}" y1="${y0}" x2="${x}" y2="${y1}" stroke="${C.toothLine}" stroke-width="0.8"/>`;
+      g += `<line x1="40" y1="${top ? y1 : y0}" x2="120" y2="${top ? y1 : y0}" stroke="${C.toothLine}" stroke-width="0.8"/>`;
+      return g;
+    }
+    function front(k) {
+      const f = FRONT[k], id = "fo-" + k;
+      let inner = `<rect x="0" y="0" width="160" height="120" fill="${C.dark}"/>`;
+      if (f.low) inner += teeth(f.low[0], f.low[1], false);
+      if (f.tongue && !f.tongueOver) inner += `<path d="${f.tongue}" fill="${C.tongue}" stroke="${C.tongueLine}" stroke-width="1"/>`;
+      if (f.up) inner += teeth(f.up[0] - 12, f.up[1], true);
+      if (f.tongue && f.tongueOver) inner += `<path d="${f.tongue}" fill="${C.tongue}" stroke="${C.tongueLine}" stroke-width="1"/>` + teeth(f.up[0] - 12, f.up[1] - 3, true);
+      const lips = LIPS[f.lips || "plain"];
+      let wr = "";
+      if (f.lips === "pout") [[66, 50, 70, 54], [94, 50, 90, 54], [62, 60, 68, 60], [98, 60, 92, 60], [66, 70, 70, 66], [94, 70, 90, 66], [80, 48, 80, 52], [80, 72, 80, 68]].forEach(([a, b, c, d]) => wr += `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${C.lipLine}" stroke-width="1" stroke-linecap="round"/>`);
+      const hi = f.hi ? `<circle cx="${f.hi[0]}" cy="${f.hi[1]}" r="${f.hi[2]}" fill="none" stroke="${C.blue}" stroke-width="2.2"/>` : "";
+      const lipHi = (k === "w" || k === "r") ? `<path d="${lips}" fill="none" stroke="${C.blue}" stroke-width="2.2" stroke-dasharray="${k === "r" ? "4 3" : ""}" transform="translate(80 60) scale(1.12) translate(-80 -60)"/>` : "";
+      return `<svg viewBox="22 26 116 68" role="img" aria-label="正面から見た口の形">
+  <defs><clipPath id="${id}"><path d="${f.open}"/></clipPath></defs>
+  <rect x="22" y="26" width="116" height="68" rx="8" fill="${C.skin}"/>
+  <path d="${lips}" fill="${C.lip}" stroke="${C.lipLine}" stroke-width="1.2"/>${wr}
+  <g clip-path="url(#${id})">${inner}</g>
+  <path d="${f.open}" fill="none" stroke="${C.lipLine}" stroke-width="1.2"/>
+  ${hi}${lipHi}
+  </svg>`;
+    }
+
+    // 横から見た図（左が口の外）
+    const SIDE = {
+      th: { p: 0, d: 7, tongue: "M 62 170 C 60 140, 56 112, 50 94 C 46 86, 44 80, 46 78 C 50 75, 56 76, 62 80 C 76 70, 104 56, 132 60 C 152 64, 160 80, 162 104 L 166 170 Z", hi: [49, 77, 9], air: "M 44 75 L 14 75" },
+      r:  { p: 4, d: 5, tongue: "M 64 170 C 62 140, 64 116, 70 100 C 74 90, 80 82, 86 78 C 90 75, 96 76, 98 82 C 106 76, 120 64, 136 62 C 154 62, 160 80, 162 104 L 166 170 Z", hi: [84, 60, 11], dash: true },
+      l:  { p: 0, d: 5, tongue: "M 64 170 C 60 140, 60 110, 62 88 C 63 72, 62 60, 64 54 C 66 50, 70 50, 72 54 C 78 64, 96 64, 116 62 C 146 60, 160 78, 162 104 L 166 170 Z", hi: [64, 51, 8] },
+      fv: { p: 0, d: 0, fv: true, tongue: "M 64 170 C 60 140, 60 112, 62 96 C 64 88, 70 84, 80 80 C 100 70, 120 62, 136 62 C 154 62, 160 80, 162 104 L 166 170 Z", hi: [50, 74, 8], air: "M 46 70 L 14 66" },
+      w:  { p: 8, d: 3, tongue: "M 64 170 C 60 140, 60 112, 62 96 C 64 88, 70 84, 80 82 C 104 74, 124 54, 140 52 C 156 52, 162 74, 162 104 L 166 170 Z", hi: [31, 74, 10] }
+    };
+    function side(k) {
+      const s = SIDE[k], p = s.p, d = s.d, id = "sd-" + k;
+      const upper = `M 200 0 L 74 0 C 70 10, 58 22, 40 30 C 30 34, 30 42, 40 44 C 46 45, 50 47, 50 50 C ${48 - p * .3} 54, ${44 - p} 58, ${40 - p} 62 C ${36 - p} 66, ${38 - p} 70, ${s.fv ? 46 : 47} ${s.fv ? 69 : 72}`;
+      const lowLip = s.fv
+        ? `M 49 73 C 42 72, 37 78, 38 86 C 40 92, 46 95, 47 100`
+        : `M 47 ${76 + d} C ${40 - p} ${77 + d}, ${36 - p} ${84 + d}, ${40 - p} ${90 + d} C ${44 - p * .5} ${93 + d}, 48 ${96 + d}, 47 ${100 + d}`;
+      const lower = lowLip + ` C 40 ${110 + d}, 42 ${124 + d}, 56 ${132 + d} C 76 ${140 + d}, 104 ${146 + d}, 128 152 L 128 170`;
+      const face = upper + ` L ${s.fv ? 49 : 47} ${s.fv ? 73 : 76 + d}` + lower.replace(/^M [0-9.]+ [0-9.]+/, "") + " L 200 170 Z";
+      const palate = "M 54 50 C 58 47, 62 47, 64 50 C 72 42, 96 36, 124 38 C 142 40, 154 46, 160 56 C 164 62, 164 70, 160 76";
+      const cav = `M 47 ${s.fv ? 69 : 72} L 52 72 L 54 50 C 58 47, 62 47, 64 50 C 72 42, 96 36, 124 38 C 142 40, 154 46, 160 56 C 164 62, 164 70, 160 76 C 164 80, 168 86, 170 96 L 172 170 L 64 170 L 58 ${104 + d} L 52 ${80 + d} L ${s.fv ? 49 : 47} ${s.fv ? 73 : 76 + d} Z`;
+      const upT = "M 52 46 L 57 48 C 57 58, 56 66, 54 75 L 50 74 C 50 66, 50 56, 52 46 Z";
+      const loT = `M 50 ${79 + d} L 54 ${78 + d} C 56 ${86 + d}, 58 ${94 + d}, 60 ${104 + d} L 55 ${104 + d} C 53 ${94 + d}, 51 ${86 + d}, 50 ${79 + d} Z`;
+      const hi = `<circle cx="${s.hi[0]}" cy="${s.hi[1]}" r="${s.hi[2]}" fill="none" stroke="${C.blue}" stroke-width="2.2"${s.dash ? ' stroke-dasharray="4 3"' : ""}/>`;
+      const air = s.air ? `<path d="${s.air}" stroke="${C.blue}" stroke-width="2" fill="none" marker-end="url(#ar-${id})"/>` : "";
+      return `<svg viewBox="0 0 200 170" role="img" aria-label="横から見た口の中">
+  <defs><marker id="ar-${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L9 5L1 9z" fill="${C.blue}"/></marker><clipPath id="${id}"><path d="${face}"/></clipPath></defs>
+  <rect width="200" height="170" rx="10" fill="#FFFFFF"/>
+  <path d="${face}" fill="${C.skin}"/>
+  <g clip-path="url(#${id})"><path d="${cav}" fill="${C.cav}"/><path d="${s.tongue}" fill="${C.tongue}" stroke="${C.tongueLine}" stroke-width="1.2"/></g>
+  <path d="${palate}" fill="none" stroke="${C.skinLine}" stroke-width="1.6"/>
+  <path d="M 170 96 L 172 170" fill="none" stroke="${C.skinLine}" stroke-width="1.2"/>
+  <path d="${upT}" fill="${C.tooth}" stroke="${C.toothLine}" stroke-width="1"/>
+  <path d="${loT}" fill="${C.tooth}" stroke="${C.toothLine}" stroke-width="1"/>
+  <path d="${upper}" fill="none" stroke="${C.skinLine}" stroke-width="1.6"/>
+  <path d="${lower}" fill="none" stroke="${C.skinLine}" stroke-width="1.6"/>
+  ${air}${hi}
+  <text x="112" y="28" font-size="10" fill="#8A5A48" text-anchor="middle">上あご</text>
+  <text x="118" y="118" font-size="11" fill="#FFFFFF" font-weight="700" text-anchor="middle">舌</text>
+  </svg>`;
+    }
+    return { front, side };
+  })();
+  function renderGuide(matched) {
+    const box = $("guide");
+    const words = toWords(current().text);
+    const items = [];
+    SOUNDS.forEach(s => {
+      const idx = words.map((w, i) => s.test(w) ? i : -1).filter(i => i >= 0);
+      if (!idx.length) return;
+      const ex = [...new Set(idx.map(i => words[i]))];
+      const miss = matched ? [...new Set(idx.filter(i => !matched[i]).map(i => words[i]))] : [];
+      items.push({ s, ex, miss });
+    });
+    if (!items.length) { box.hidden = true; box.innerHTML = ""; return; }
+    items.sort((a, b) => (b.miss.length > 0) - (a.miss.length > 0));
+    const html = items.map(({ s, ex, miss }) => `<details class="tip"${miss.length ? " open" : ""}>
+<summary><span class="tip-name" lang="en">${s.name}</span><span class="tip-ex">${s.sub}　この英文では：${ex.slice(0, 6).map(w => `<b lang="en">${esc(w)}</b>`).join("、")}</span>${miss.length ? `<span class="tip-flag">次はここを意識：<span lang="en">${miss.slice(0, 4).map(esc).join("、")}</span></span>` : ""}</summary>
+<div class="tip-body${SHOW_FIG ? "" : " nofig"}">${SHOW_FIG ? `<figure class="tip-fig"><div class="figs"><div><span class="fig-lbl">正面（鏡で見た形）</span>${ILLU.front(s.key)}</div><div><span class="fig-lbl">横から見た口の中</span>${ILLU.side(s.key)}</div></div><figcaption>${s.cap}</figcaption></figure>` : ""}
+<div><ol>${s.steps.map(t => `<li>${t}</li>`).join("")}</ol><p class="tip-mis">よくある間違い：${s.miss}</p></div></div></details>`).join("");
+    box.innerHTML = `<h2>この英文の発音のポイント</h2><p class="hint" style="margin-top:2px">${SHOW_FIG ? "左の図は鏡で見たときの口の形、右の図は口の中を横から見たようすです（左が口の外側）。" : ""}${matched ? "伝わらなかった単語に含まれる音を上に表示しています。" : "見出しを押すと、発音のしかたが開きます。"}</p>` + html;
+    box.hidden = false;
   }
 
   /* ---------- グラフ ---------- */
   function fmtDate(t) { const d = new Date(t); return `${d.getMonth() + 1}/${d.getDate()}`; }
   function fmtDateTime(t) { const d = new Date(t); return `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; }
-  function chartSVG(recs) {
+  function chartSVG(recs, W = 640) {
     const key = state.metric;
-    const W = 640, H = 260, L = 40, R = 14, T = 14, B = 34;
+    const H = W < 480 ? 220 : 260, L = 36, R = 26, T = 14, B = 34;
     const n = recs.length;
     const x = (i) => n === 1 ? L + (W - L - R) / 2 : L + i * (W - L - R) / (n - 1);
     const y = (v) => T + (100 - v) * (H - T - B) / 100;
@@ -935,7 +1330,7 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
       g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="${css("--line")}" stroke-width="1"/>`;
       g += `<text x="${L - 8}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="${css("--muted")}">${v}</text>`;
     });
-    const step = Math.max(1, Math.ceil(n / 8));
+    const step = Math.max(1, Math.ceil(n / Math.max(3, Math.floor((W - L - R) / 60))));
     recs.forEach((r, i) => {
       if (i % step === 0 || i === n - 1)
         g += `<text x="${x(i)}" y="${H - 12}" text-anchor="middle" font-size="11" fill="${css("--muted")}">${i + 1}回目</text>`;
@@ -969,11 +1364,15 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
 
   function renderHistory() {
     const f = $("hist-filter").value;
-    const recs = state.records.filter(r => f === "all" || r.sid === f);
+    const who = curWho();
+    const recs = mine().filter(r => f === "all" || r.sid === f);
     const body = $("hist-body");
+    $("who-note").textContent = who ? `「${who}」さんの記録を表示しています。` : "マイページで「名前・学籍番号」を入力すると、その人の記録が表示されます。";
+    if (!who) { body.innerHTML = ""; return; }
     if (!recs.length) { body.innerHTML = `<p class="empty">まだ記録がありません。「練習」タブで録音すると、ここにスコアの推移が表示されます。</p>`; return; }
     const has = recs.some(r => typeof r[state.metric] === "number");
-    const chart = has ? `<div class="chart">${chartSVG(recs)}${legendHTML}</div>`
+    const cw = Math.max(300, Math.min(720, ($("view-history").clientWidth || 640) - 14));
+    const chart = has ? `<div class="chart">${chartSVG(recs, cw)}${legendHTML}</div>`
       : `<p class="empty">${METRIC_LABEL[state.metric]}の記録はまだありません。${state.metric === "sim" ? "ネイティブ音声が登録された英文で練習すると、ここにグラフが表示されます。" : ""}</p>`;
     body.innerHTML = summaryHTML(recs) + chart + `<div class="sp"></div><h2>最近の記録</h2>` + tableHTML(recs);
     body.querySelectorAll("tbody tr").forEach(tr => tr.style.cursor = "default");
@@ -1063,19 +1462,38 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
   }
 
   /* ---------- 画面切り替え ---------- */
+  const VIEWS = ["home", "practice", "history", "mypage", "all", "manage"];
+  const VIEW_TITLE = { home: "ホーム", practice: "練習", history: "記録", mypage: "マイページ", all: "全員の結果", manage: "英文の管理" };
   function showView(v) {
-    if ((v === "all" || v === "manage") && !state.isOwner) v = "practice";
-    if (!["practice", "history", "all", "manage"].includes(v)) v = "practice";
-    document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.view === v)));
-    ["practice", "history", "all", "manage"].forEach(k => $("view-" + k).hidden = k !== v);
+    if ((v === "all" || v === "manage") && !state.isOwner) v = "home";
+    if (!VIEWS.includes(v)) v = "home";
+    const tab = (v === "all" || v === "manage") ? "mypage" : v;
+    document.querySelectorAll(".tabbar [data-view]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.view === tab)));
+    VIEWS.forEach(k => $("view-" + k).hidden = k !== v);
+    $("view-title").textContent = VIEW_TITLE[v];
     if (v === "manage") { if (!state.draft) state.draft = state.sentences.map(x => ({ ...x })); renderManage(); }
     if (v === "history") renderHistory();
     if (v === "all") renderAll();
+    if (v === "home") renderHome();
+    if (v === "mypage") loadGoalInputs();
+    try { window.scrollTo(0, 0); } catch (e) {}
   }
-  document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => {
-    showView(b.dataset.view);
-    try { history.replaceState(null, "", "#" + b.dataset.view); } catch (e) {}
-  }));
+  function goView(v) {
+    showView(v);
+    try { history.replaceState(null, "", "#" + v); } catch (e) {}
+  }
+  document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => goView(b.dataset.view)));
+  function selectSentence(sid) {
+    if (!state.sentences.some(x => x.id === sid)) return;
+    state.sid = sid; $("sentence-select").value = sid;
+    $("result").hidden = true; renderSentence(null); setStatus(""); nativeMsg(""); updateNativeUI();
+  }
+  $("home-body").addEventListener("click", (e) => {
+    const c = e.target.closest("[data-sid]");
+    if (c) { selectSentence(c.dataset.sid); goView("practice"); return; }
+    const g = e.target.closest("[data-go]");
+    if (g) goView(g.dataset.go);
+  });
 
   function setMode(m) {
     state.mode = m;
@@ -1088,7 +1506,7 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
     renderSentence(null); setRecUI(false);
   }
   document.querySelectorAll("[data-mode]").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
-  $("sentence-select").addEventListener("change", e => { state.sid = e.target.value; $("result").hidden = true; renderSentence(null); setStatus(""); nativeMsg(""); updateNativeUI(); });
+  $("sentence-select").addEventListener("change", e => selectSentence(e.target.value));
   $("hide-text").addEventListener("change", () => renderSentence(null));
   $("play-btn").addEventListener("click", () => speak());
   $("rec-btn").addEventListener("click", () => listening ? stopRecording() : startRecording());
@@ -1129,13 +1547,32 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
   });
   $("csv-mine").addEventListener("click", () => {
     const who = ($("who").value || "").trim();
-    if (!who) { alert("練習タブの「名前・学籍番号」を入力してから保存してください。"); return; }
-    if (!state.records.length) { alert("まだ記録がありません。"); return; }
+    if (!who) { alert("マイページの「名前・学籍番号」を入力してから保存してください。"); return; }
+    const my = mine();
+    if (!my.length) { alert(`「${who}」さんの記録はまだありません。`); return; }
     const d = new Date(), stamp = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
-    saveCSV(`speaking-${who.replace(/[\\/:*?"<>|\s]+/g, "_")}-${stamp}.csv`, state.records.map(r => ({ who, r })));
+    saveCSV(`speaking-${who.replace(/[\\/:*?"<>|\s]+/g, "_")}-${stamp}.csv`, my.map(r => ({ who, r })));
   });
-  try { $("who").value = localStorage.getItem("speakpractice-who") || ""; } catch (e) {}
-  $("who").addEventListener("change", () => { try { localStorage.setItem("speakpractice-who", $("who").value.trim()); } catch (e) {} });
+  try { $("who").value = localStorage.getItem(WHO_KEY) || ""; } catch (e) {}
+  let whoTimer = null;
+  $("who").addEventListener("input", () => {
+    clearTimeout(whoTimer);
+    whoTimer = setTimeout(() => {
+      try { localStorage.setItem(WHO_KEY, curWho()); } catch (e) {}
+      $("result").hidden = true; renderSentence(null); setStatus("");
+      updateWhoChip(); loadGoalInputs(); renderHistory();
+    }, 300);
+  });
+  function updateWhoChip() { $("who-chip").textContent = curWho(); }
+  updateWhoChip();
+  ["goal-week", "goal-rate"].forEach(id => $(id).addEventListener("change", () => {
+    if (!curWho()) { $("goal-msg").textContent = "先に名前・学籍番号を入力してください。"; $("goal-msg").classList.add("err"); return; }
+    const week = parseInt($("goal-week").value, 10), rate = parseInt($("goal-rate").value, 10);
+    const g = { week: week > 0 ? Math.min(week, 300) : null, rate: rate > 0 ? Math.min(Math.max(rate, 10), 100) : null };
+    setGoal(g); loadGoalInputs();
+    const el = $("goal-msg"); el.classList.remove("err");
+    el.textContent = "目標を保存しました。";
+  }));
   $("csv-import").addEventListener("change", async (e) => {
     const files = [...(e.target.files || [])]; e.target.value = "";
     if (!files.length) return;
@@ -1176,6 +1613,7 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
     if (!listening) { renderSentence(null); }
     updateNativeUI();
     if (!$("view-history").hidden) renderHistory();
+    if (!$("view-home").hidden) renderHome();
   }
   function mMsg(t, err) { const el = $("m-msg"); el.textContent = t; el.classList.toggle("err", !!err); }
   function renderManage() {
@@ -1317,10 +1755,17 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
   fillSelect($("sentence-select"), false);
   fillSelect($("hist-filter"), true);
   state.records = loadLocal();
+  {
+    // 名前を持たない古い記録は、このブラウザで最後に使われた名前の記録とみなす
+    let w0 = ""; try { w0 = (localStorage.getItem(WHO_KEY) || "").trim(); } catch (e) {}
+    let changed = false;
+    state.records.forEach(r => { if (typeof r.who !== "string") { r.who = w0; changed = true; } });
+    if (changed) saveLocal();
+  }
   setMode("ondoku");
   updateNativeUI();
   showView((location.hash || "").slice(1));
-  if (!SR) setStatus("この環境では音声認識が使えないため、単語認識スコアは出ません（類似度と時間は計測できます）。PCのChromeならすべて使えます。");
+  if (!SR) setStatus("この環境では音声認識が使えないため、単語認識スコアは出ません（類似度と時間は計測できます）。パソコンかAndroidならChrome、iPhoneならSafariで開いてください。");
 
   /* ---------- 教材（英文とネイティブ音声）の読み込み・書き出し ---------- */
   function applyMaterial(m) {
@@ -1433,6 +1878,14 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
     // 配布されている教材と、このブラウザで編集中の教材を読み込む
     let server = null, draft = null;
     try { const r = await fetch("material.json", { cache: "no-cache" }); if (r.ok) server = await r.json(); } catch (e) {}
+    if (!server) {
+      const warn = document.createElement("div");
+      warn.className = "sim-why"; warn.style.margin = "0 0 14px";
+      warn.textContent = location.protocol === "file:"
+        ? "教材ファイル（material.json）を読み込めませんでした。パソコンに保存したファイルを直接開くと、お手本の音声と類似度が使えません。GitHub の URL（https://speaken.github.io/speaking-practice/）から開いてください。"
+        : "教材ファイル（material.json）を読み込めませんでした。index.html と同じ場所に material.json があるか確認してください。いまは仮の英文を表示しています（類似度は判定されません）。";
+      document.querySelector("main").prepend(warn);
+    }
     try { draft = await idbGet("draft"); } catch (e) {}
     state.adminHash = (server && typeof server.adminHash === "string" && server.adminHash) || (draft && typeof draft.adminHash === "string" && draft.adminHash) || "";
     // このブラウザが作成者として認証済みかどうか
